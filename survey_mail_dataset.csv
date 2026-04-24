@@ -1,0 +1,6 @@
+customer_id,name,email,policy,premium,expiry,survey_link,has_responded
+CUST001,Pavani,pavanipj2003@gmail.com,Comprehensive Car Insurance,18000,2026-05-31,generated_from_SURVEY_BASE_URL,true
+CUST002,Asha Rao,harshinipachigolla@gmail.com,Two Wheeler Insurance,6500,2026-06-15,generated_from_SURVEY_BASE_URL,false
+CUST003,Rahul Mehta,rahul.mehta@example.com,Motor Shield,12000,2026-05-20,generated_from_SURVEY_BASE_URL,false
+CUST004,vasu Shah,neha.shah@example.com,Commercial Vehicle Insurance,25000,2026-07-10,generated_from_SURVEY_BASE_URL,false
+CUST005,Vikram Jain,vikram.jain@example.com,Third Party Car Insurance,8500,2026-08-05,generated_from_SURVEY_BASE_URL,false

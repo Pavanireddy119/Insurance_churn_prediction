@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle Insurance Renewal Survey</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d7dbdd;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --surface: #ffffff;
+      --page: #f4f6f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+
+    main {
+      width: min(760px, calc(100% - 32px));
+      margin: 32px auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 22px;
+      border: 0;
+      border-radius: 6px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: var(--brand);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--brand-dark);
+    }
+
+    .customer {
+      margin: 18px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f8fbfb;
+    }
+
+    .success {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 6px;
+      color: #14532d;
+      background: #dcfce7;
+    }
+
+    .error {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 6px;
+      color: #7f1d1d;
+      background: #fee2e2;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .result strong {
+      display: inline-block;
+      min-width: 130px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vehicle Insurance Renewal Survey</h1>
+    <p>Please share your renewal preference. Your response helps us offer the right support before your policy expires.</p>
+
+    <div class="customer">
+      <strong>Customer ID:</strong> <span id="customerId">Not provided</span>
+    </div>
+
+    <form id="surveyForm">
+      <label for="rating">How satisfied are you with your vehicle insurance?</label>
+      <select id="rating" name="rating" required>
+        <option value="">Select rating</option>
+        <option value="5">5 - Very satisfied</option>
+        <option value="4">4 - Satisfied</option>
+        <option value="3">3 - Neutral</option>
+        <option value="2">2 - Unsatisfied</option>
+        <option value="1">1 - Very unsatisfied</option>
+      </select>
+
+      <label for="intent">Do you plan to renew?</label>
+      <select id="intent" name="intent" required>
+        <option value="">Select intent</option>
+        <option value="renew">Yes, I want to renew</option>
+        <option value="unsure">I am unsure</option>
+        <option value="not renew">No, I do not want to renew</option>
+      </select>
+
+      <label for="feedback">Tell us the main reason for your choice</label>
+      <textarea id="feedback" name="feedback" placeholder="Example: premium is high, claim delay, service issue, good coverage..." required></textarea>
+
+      <input type="hidden" id="customer_id" name="customer_id">
+      <button type="submit">Submit Survey</button>
+    </form>
+
+    <div class="success" id="successMessage">
+      Thank you. Your survey response was submitted and evaluated by agents.
+    </div>
+    <div class="error" id="errorMessage"></div>
+    <div class="result" id="resultBox">
+      <div><strong>Risk Level:</strong> <span id="riskLevel"></span></div>
+      <div><strong>Recommendation:</strong> <span id="recommendation"></span></div>
+      <div><strong>Return Mail:</strong> <span id="emailStatus"></span></div>
+      <p><a href="/company_dashboard">View company churn dashboard</a></p>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const customerId = params.get("customer_id") || "";
+    document.getElementById("customerId").textContent = customerId || "Not provided";
+    document.getElementById("customer_id").value = customerId;
+
+    document.getElementById("surveyForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const response = {
+        customer_id: document.getElementById("customer_id").value,
+        rating: document.getElementById("rating").value,
+        intent: document.getElementById("intent").value,
+        feedback_text: document.getElementById("feedback").value
+      };
+      document.getElementById("successMessage").style.display = "none";
+      document.getElementById("errorMessage").style.display = "none";
+      document.getElementById("resultBox").style.display = "none";
+
+      try {
+        const submitResponse = await fetch("/submit_survey", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(response)
+        });
+        const result = await submitResponse.json();
+        if (!result.ok) {
+          throw new Error(result.message || "Survey submission failed.");
+        }
+
+        document.getElementById("riskLevel").textContent = result.evaluation.risk_level;
+        document.getElementById("recommendation").textContent = result.evaluation.recommendation;
+        document.getElementById("emailStatus").textContent = result.email_sent
+          ? "Sent"
+          : "Not sent: " + result.email_error;
+        document.getElementById("successMessage").style.display = "block";
+        document.getElementById("resultBox").style.display = "block";
+        event.target.reset();
+      } catch (error) {
+        document.getElementById("errorMessage").textContent = error.message;
+        document.getElementById("errorMessage").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

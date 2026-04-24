@@ -1,0 +1,2 @@
+customer_id,name,email,policy,intent,sentiment,risk_level,recommendation,email_sent,email_error
+CUST001,Pavani,pavanipj2003@gmail.com,Comprehensive Car Insurance,unsure,negative,HIGH RISK,"Offer a 20% renewal discount, highlight vehicle policy benefits, and create urgency before expiry.",true,

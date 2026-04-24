@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: insurance-churn-retention
+    env: python
+    buildCommand: ""
+    startCommand: python start_survey_server.py --no-browser
+    envVars:
+      - key: GEMINI_ENABLED
+        value: "true"
+      - key: SENDER_NAME
+        value: Vehicle Insurance Renewal Team

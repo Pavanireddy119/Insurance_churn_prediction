@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Churn Dashboard</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d7dbdd;
+      --page: #f5f7f9;
+      --surface: #ffffff;
+      --soft: #eef3f6;
+      --danger: #991b1b;
+      --danger-bg: #fee2e2;
+      --warning: #92400e;
+      --warning-bg: #fef3c7;
+      --success: #166534;
+      --success-bg: #dcfce7;
+      --brand: #0f766e;
+      --brand-bg: #ccfbf1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+    }
+
+    main {
+      width: min(1240px, calc(100% - 32px));
+      margin: 24px auto 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status {
+      min-width: 190px;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--brand-bg);
+      color: #134e4a;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0 26px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--surface);
+      box-shadow: 0 10px 24px rgba(23, 32, 42, 0.05);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 20px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(23, 32, 42, 0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: transparent;
+    }
+
+    th,
+    td {
+      padding: 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    th {
+      background: var(--soft);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #34495e;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .risk {
+      font-weight: 700;
+    }
+
+    .high {
+      color: var(--danger);
+    }
+
+    .medium {
+      color: var(--warning);
+    }
+
+    .low {
+      color: var(--success);
+    }
+
+    .badge {
+      display: inline-block;
+      min-width: 88px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.high {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge.medium {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge.low {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .action {
+      max-width: 440px;
+      line-height: 1.4;
+    }
+
+    .empty {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .summary {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Company Churn Dashboard</h1>
+        <p>Vehicle insurance customers predicted by agents after survey submission.</p>
+      </div>
+      <div class="status" id="lastUpdated">Loading predictions</div>
+    </header>
+
+    <section class="summary" aria-label="Dashboard summary">
+      <div class="metric"><strong id="totalCount">0</strong>Total evaluated</div>
+      <div class="metric"><strong id="highCount" class="high">0</strong>Likely to churn</div>
+      <div class="metric"><strong id="mediumCount" class="medium">0</strong>Medium risk</div>
+      <div class="metric"><strong id="lowCount" class="low">0</strong>Low risk</div>
+    </section>
+
+    <section>
+      <h2>Likely To Churn</h2>
+      <div id="churnEmpty" class="empty">No high-risk churn customers found.</div>
+      <div class="panel">
+        <table id="churnTable" hidden>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Policy</th>
+              <th>Sentiment</th>
+              <th>Intent</th>
+              <th>Suggested Action</th>
+            </tr>
+          </thead>
+          <tbody id="churnRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>All Survey Predictions</h2>
+      <div id="allEmpty" class="empty">No survey responses processed yet.</div>
+      <div class="panel">
+        <table id="allTable" hidden>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Policy</th>
+              <th>Risk</th>
+              <th>Sentiment</th>
+              <th>Intent</th>
+              <th>Recommendation</th>
+              <th>Email Sent</th>
+            </tr>
+          </thead>
+          <tbody id="allRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function riskClass(riskLevel) {
+      if (riskLevel === "HIGH RISK") return "high";
+      if (riskLevel === "MEDIUM RISK") return "medium";
+      if (riskLevel === "LOW RISK") return "low";
+      return "";
+    }
+
+    function cell(value) {
+      const td = document.createElement("td");
+      td.textContent = value || "";
+      return td;
+    }
+
+    function badge(value, className) {
+      const td = document.createElement("td");
+      const span = document.createElement("span");
+      span.className = "badge " + className;
+      span.textContent = value || "";
+      td.appendChild(span);
+      return td;
+    }
+
+    function actionCell(value) {
+      const td = cell(value);
+      td.className = "action";
+      return td;
+    }
+
+    function renderDashboard(rows) {
+      const highRisk = rows.filter((row) => row.risk_level === "HIGH RISK");
+      const mediumRisk = rows.filter((row) => row.risk_level === "MEDIUM RISK");
+      const lowRisk = rows.filter((row) => row.risk_level === "LOW RISK");
+
+      document.getElementById("totalCount").textContent = rows.length;
+      document.getElementById("highCount").textContent = highRisk.length;
+      document.getElementById("mediumCount").textContent = mediumRisk.length;
+      document.getElementById("lowCount").textContent = lowRisk.length;
+
+      renderChurnRows(highRisk);
+      renderAllRows(rows);
+      document.getElementById("lastUpdated").textContent = rows.length
+        ? "Dashboard ready"
+        : "Waiting for responses";
+    }
+
+    function renderChurnRows(rows) {
+      const table = document.getElementById("churnTable");
+      const empty = document.getElementById("churnEmpty");
+      const tbody = document.getElementById("churnRows");
+      tbody.replaceChildren();
+
+      if (!rows.length) {
+        table.hidden = true;
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      table.hidden = false;
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.append(
+          cell(row.name),
+          cell(row.email),
+          cell(row.policy),
+          cell(row.sentiment),
+          cell(row.intent),
+          actionCell(row.recommendation)
+        );
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAllRows(rows) {
+      const table = document.getElementById("allTable");
+      const empty = document.getElementById("allEmpty");
+      const tbody = document.getElementById("allRows");
+      tbody.replaceChildren();
+
+      if (!rows.length) {
+        table.hidden = true;
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      table.hidden = false;
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.append(
+          cell(row.customer_id),
+          cell(row.name),
+          cell(row.email),
+          cell(row.policy),
+          badge(row.risk_level, riskClass(row.risk_level)),
+          cell(row.sentiment),
+          cell(row.intent),
+          actionCell(row.recommendation),
+          cell(row.email_sent)
+        );
+        tbody.appendChild(tr);
+      });
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let current = "";
+      let row = [];
+      let insideQuotes = false;
+
+      for (let index = 0; index < text.length; index += 1) {
+        const char = text[index];
+        const next = text[index + 1];
+
+        if (char === '"' && insideQuotes && next === '"') {
+          current += '"';
+          index += 1;
+        } else if (char === '"') {
+          insideQuotes = !insideQuotes;
+        } else if (char === "," && !insideQuotes) {
+          row.push(current);
+          current = "";
+        } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+          if (char === "\r" && next === "\n") {
+            index += 1;
+          }
+          row.push(current);
+          if (row.some((value) => value.trim() !== "")) {
+            rows.push(row);
+          }
+          row = [];
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+
+      if (current || row.length) {
+        row.push(current);
+        rows.push(row);
+      }
+
+      const headers = rows.shift() || [];
+      return rows.map((values) => {
+        const item = {};
+        headers.forEach((header, index) => {
+          item[header] = values[index] || "";
+        });
+        return item;
+      });
+    }
+
+    async function loadDashboardData() {
+      try {
+        const response = await fetch("/churn_data");
+        if (!response.ok) {
+          throw new Error("Endpoint not available");
+        }
+        const data = await response.json();
+        renderDashboard(data.predictions || []);
+        return;
+      } catch (endpointError) {
+        try {
+          const response = await fetch("churn_predictions.csv");
+          if (!response.ok) {
+            throw new Error("CSV not available");
+          }
+          renderDashboard(parseCsv(await response.text()));
+          return;
+        } catch (csvError) {
+          document.getElementById("allEmpty").textContent =
+            "Unable to load churn predictions. Run python send_survey_mails.py and open http://127.0.0.1:800/company_dashboard";
+          document.getElementById("lastUpdated").textContent = "Data unavailable";
+        }
+      }
+    }
+
+    loadDashboardData();
+  </script>
+</body>
+</html>
