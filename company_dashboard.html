@@ -6,20 +6,27 @@
   <title>Company Churn Dashboard</title>
   <style>
     :root {
-      --ink: #17202a;
-      --muted: #5d6d7e;
-      --line: #d7dbdd;
-      --page: #f5f7f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --page: #eef3fb;
       --surface: #ffffff;
-      --soft: #eef3f6;
-      --danger: #991b1b;
+      --soft: #f8fafc;
+      --shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+      --danger: #b91c1c;
       --danger-bg: #fee2e2;
-      --warning: #92400e;
+      --warning: #b45309;
       --warning-bg: #fef3c7;
-      --success: #166534;
+      --success: #15803d;
       --success-bg: #dcfce7;
-      --brand: #0f766e;
-      --brand-bg: #ccfbf1;
+      --brand: #1d4ed8;
+      --brand-bg: #dbeafe;
+      --brand-dark: #1e3a8a;
+      --accent: #2563eb;
+      --hero-bg: #0b1736;
+      --hero-bg-2: #12376e;
     }
 
     * {
@@ -28,83 +35,121 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--page);
+      font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top right, #dde9ff 0%, var(--page) 40%, var(--page) 100%);
       color: var(--ink);
     }
 
     main {
-      width: min(1240px, calc(100% - 32px));
-      margin: 24px auto 40px;
+      width: min(1260px, calc(100% - 32px));
+      margin: 26px auto 40px;
     }
 
     header {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 20px 0 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      padding: 24px;
+      border: 1px solid #1e3a8a;
+      border-radius: 14px;
+      background: linear-gradient(120deg, var(--hero-bg) 0%, var(--hero-bg-2) 60%, #1d4ed8 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 30px;
+      margin: 0 0 8px;
+      font-size: 34px;
       line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #f8fbff;
     }
 
     p {
       margin: 0;
-      color: var(--muted);
+      color: #c5d7ff;
       line-height: 1.5;
+      font-size: 15px;
     }
 
-    .status {
-      min-width: 190px;
-      border: 1px solid #99f6e4;
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: var(--brand-bg);
-      color: #134e4a;
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(22, 163, 74, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+      }
     }
 
     .summary {
       display: grid;
       grid-template-columns: repeat(4, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 18px 0 26px;
+      gap: 14px;
+      margin: 0 0 28px;
     }
 
     .metric {
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 20px;
       background: var(--surface);
-      box-shadow: 0 10px 24px rgba(23, 32, 42, 0.05);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
     }
 
     .metric strong {
       display: block;
-      margin-bottom: 4px;
-      font-size: 34px;
+      margin-bottom: 8px;
+      font-size: 36px;
       line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .metric span {
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .metric:nth-child(2)::before {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    .metric:nth-child(3)::before {
+      background: linear-gradient(90deg, #f59e0b, #fb923c);
+    }
+
+    .metric:nth-child(4)::before {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
     }
 
     h2 {
       margin: 28px 0 12px;
-      font-size: 20px;
+      font-size: 22px;
+      letter-spacing: -0.015em;
     }
 
     .panel {
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 12px;
       background: var(--surface);
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(23, 32, 42, 0.04);
+      box-shadow: var(--shadow);
     }
 
     table {
@@ -115,23 +160,28 @@
 
     th,
     td {
-      padding: 11px;
+      padding: 12px 11px;
       border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     th {
-      background: var(--soft);
+      background: #f1f5f9;
       font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #34495e;
+      color: #475569;
+      border-bottom: 1px solid var(--line-strong);
     }
 
     tr:last-child td {
       border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f1f5ff;
     }
 
     .risk {
@@ -150,16 +200,20 @@
       color: var(--success);
     }
 
+    .muted {
+      color: var(--muted);
+    }
+
     .badge {
       display: inline-block;
-      min-width: 88px;
+      min-width: 90px;
       border-radius: 999px;
-      padding: 5px 9px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
     }
 
     .badge.high {
@@ -178,19 +232,62 @@
     }
 
     .action {
-      max-width: 440px;
+      max-width: 460px;
       line-height: 1.4;
+      color: #1e293b;
     }
 
     .empty {
       padding: 18px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--surface);
       color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+      text-transform: capitalize;
+    }
+
+    .chip.negative {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .chip.neutral {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .chip.positive {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .chip.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .chip.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
     }
 
     @media (max-width: 800px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .summary {
         grid-template-columns: 1fr 1fr;
       }
@@ -209,14 +306,14 @@
         <h1>Company Churn Dashboard</h1>
         <p>Vehicle insurance customers predicted by agents after survey submission.</p>
       </div>
-      <div class="status" id="lastUpdated">Loading predictions</div>
     </header>
 
     <section class="summary" aria-label="Dashboard summary">
-      <div class="metric"><strong id="totalCount">0</strong>Total evaluated</div>
-      <div class="metric"><strong id="highCount" class="high">0</strong>Likely to churn</div>
-      <div class="metric"><strong id="mediumCount" class="medium">0</strong>Medium risk</div>
-      <div class="metric"><strong id="lowCount" class="low">0</strong>Low risk</div>
+      <div class="metric"><strong id="totalCount">0</strong><span>Total evaluated</span></div>
+      <div class="metric"><strong id="highCount" class="high">0</strong><span>Likely to churn</span></div>
+      <div class="metric"><strong id="mediumCount" class="medium">0</strong><span>Medium risk</span></div>
+      <div class="metric"><strong id="lowCount" class="low">0</strong><span>Low risk</span></div>
+      <div class="metric"><strong id="pendingCount" class="muted">0</strong><span>Pending survey</span></div>
     </section>
 
     <section>
@@ -254,10 +351,30 @@
               <th>Sentiment</th>
               <th>Intent</th>
               <th>Recommendation</th>
-              <th>Email Sent</th>
             </tr>
           </thead>
           <tbody id="allRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pending Survey Responses</h2>
+      <div id="pendingEmpty" class="empty">All customers have responded to the survey.</div>
+      <div class="panel">
+        <table id="pendingTable" hidden>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Policy</th>
+              <th>Premium</th>
+              <th>Expiry Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="pendingRows"></tbody>
         </table>
       </div>
     </section>
@@ -292,30 +409,95 @@
       return td;
     }
 
-    function renderDashboard(rows) {
-      const highRisk = rows.filter((row) => row.risk_level === "HIGH RISK");
-      const mediumRisk = rows.filter((row) => row.risk_level === "MEDIUM RISK");
-      const lowRisk = rows.filter((row) => row.risk_level === "LOW RISK");
+    function chip(value, className) {
+      const td = document.createElement("td");
+      const span = document.createElement("span");
+      span.className = "chip " + (className || "");
+      span.textContent = (value || "").toLowerCase();
+      td.appendChild(span);
+      return td;
+    }
 
-      document.getElementById("totalCount").textContent = rows.length;
+    function titleCase(text) {
+      return (text || "")
+        .toLowerCase()
+        .split(" ")
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ");
+    }
+
+    function sentimentClass(value) {
+      const normalized = (value || "").toLowerCase();
+      if (normalized === "negative") return "negative";
+      if (normalized === "neutral") return "neutral";
+      if (normalized === "positive") return "positive";
+      return "";
+    }
+
+    function liveStamp(prefix) {
+      const now = new Date();
+      const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return prefix + " | " + time;
+    }
+
+    function normalized(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function customerKey(row) {
+      const id = normalized(row.customer_id);
+      if (id) return "id:" + id;
+      const name = normalized(row.name);
+      const email = normalized(row.email);
+      const policy = normalized(row.policy);
+      return "fallback:" + [name, email, policy].join("|");
+    }
+
+    function dedupeByCustomer(rows) {
+      const latestByCustomer = new Map();
+      rows.forEach((row) => {
+        const key = customerKey(row);
+        latestByCustomer.set(key, row);
+      });
+      return Array.from(latestByCustomer.values());
+    }
+
+    function renderDashboard(rows, allCustomers) {
+      const uniqueRows = dedupeByCustomer(rows);
+      const highRisk = uniqueRows.filter((row) => row.risk_level === "HIGH RISK");
+      const mediumRisk = uniqueRows.filter((row) => row.risk_level === "MEDIUM RISK");
+      const lowRisk = uniqueRows.filter((row) => row.risk_level === "LOW RISK");
+
+      document.getElementById("totalCount").textContent = uniqueRows.length;
       document.getElementById("highCount").textContent = highRisk.length;
       document.getElementById("mediumCount").textContent = mediumRisk.length;
       document.getElementById("lowCount").textContent = lowRisk.length;
 
+      // Calculate pending count
+      if (allCustomers && allCustomers.length > 0) {
+        const respondedIds = new Set(uniqueRows.map((row) => normalized(row.customer_id)));
+        const pendingCount = allCustomers.filter(
+          (customer) => !respondedIds.has(normalized(customer.customer_id))
+        ).length;
+        document.getElementById("pendingCount").textContent = pendingCount;
+      }
+
       renderChurnRows(highRisk);
-      renderAllRows(rows);
-      document.getElementById("lastUpdated").textContent = rows.length
-        ? "Dashboard ready"
-        : "Waiting for responses";
+      renderAllRows(uniqueRows);
+      document.getElementById("lastUpdated").textContent = uniqueRows.length
+        ? liveStamp("Live: Dashboard ready")
+        : liveStamp("Live: Waiting for responses");
     }
 
     function renderChurnRows(rows) {
+      const uniqueRows = dedupeByCustomer(rows);
       const table = document.getElementById("churnTable");
       const empty = document.getElementById("churnEmpty");
       const tbody = document.getElementById("churnRows");
       tbody.replaceChildren();
 
-      if (!rows.length) {
+      if (!uniqueRows.length) {
         table.hidden = true;
         empty.style.display = "block";
         return;
@@ -323,14 +505,14 @@
 
       empty.style.display = "none";
       table.hidden = false;
-      rows.forEach((row) => {
+      uniqueRows.forEach((row) => {
         const tr = document.createElement("tr");
         tr.append(
           cell(row.name),
           cell(row.email),
           cell(row.policy),
-          cell(row.sentiment),
-          cell(row.intent),
+          chip(row.sentiment, sentimentClass(row.sentiment)),
+          cell(titleCase(row.intent)),
           actionCell(row.recommendation)
         );
         tbody.appendChild(tr);
@@ -338,12 +520,13 @@
     }
 
     function renderAllRows(rows) {
+      const uniqueRows = dedupeByCustomer(rows);
       const table = document.getElementById("allTable");
       const empty = document.getElementById("allEmpty");
       const tbody = document.getElementById("allRows");
       tbody.replaceChildren();
 
-      if (!rows.length) {
+      if (!uniqueRows.length) {
         table.hidden = true;
         empty.style.display = "block";
         return;
@@ -351,7 +534,7 @@
 
       empty.style.display = "none";
       table.hidden = false;
-      rows.forEach((row) => {
+      uniqueRows.forEach((row) => {
         const tr = document.createElement("tr");
         tr.append(
           cell(row.customer_id),
@@ -359,10 +542,49 @@
           cell(row.email),
           cell(row.policy),
           badge(row.risk_level, riskClass(row.risk_level)),
-          cell(row.sentiment),
-          cell(row.intent),
-          actionCell(row.recommendation),
-          cell(row.email_sent)
+          chip(row.sentiment, sentimentClass(row.sentiment)),
+          cell(titleCase(row.intent)),
+          actionCell(row.recommendation)
+        );
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPendingRows(allCustomers, respondedCustomers) {
+      const respondedIds = new Set(respondedCustomers.map((row) => normalized(row.customer_id)));
+      const pendingCustomers = allCustomers.filter(
+        (customer) => !respondedIds.has(normalized(customer.customer_id))
+      );
+
+      const table = document.getElementById("pendingTable");
+      const empty = document.getElementById("pendingEmpty");
+      const tbody = document.getElementById("pendingRows");
+      tbody.replaceChildren();
+
+      if (!pendingCustomers.length) {
+        table.hidden = true;
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      table.hidden = false;
+      pendingCustomers.forEach((customer) => {
+        const tr = document.createElement("tr");
+        const statusChip = document.createElement("td");
+        const statusSpan = document.createElement("span");
+        statusSpan.className = "chip danger";
+        statusSpan.textContent = "Not Responded";
+        statusChip.appendChild(statusSpan);
+
+        tr.append(
+          cell(customer.customer_id),
+          cell(customer.name),
+          cell(customer.email),
+          cell(customer.policy),
+          cell(customer.premium),
+          cell(customer.expiry),
+          statusChip
         );
         tbody.appendChild(tr);
       });
@@ -423,7 +645,20 @@
           throw new Error("Endpoint not available");
         }
         const data = await response.json();
-        renderDashboard(data.predictions || []);
+        
+        // Load customer dataset to show pending responses
+        let allCustomers = [];
+        try {
+          const customerResponse = await fetch("survey_mail_dataset.csv");
+          if (customerResponse.ok) {
+            allCustomers = parseCsv(await customerResponse.text());
+            renderPendingRows(allCustomers, data.predictions || []);
+          }
+        } catch (customerError) {
+          console.log("Could not load customer dataset");
+        }
+        
+        renderDashboard(data.predictions || [], allCustomers);
         return;
       } catch (endpointError) {
         try {
@@ -431,17 +666,32 @@
           if (!response.ok) {
             throw new Error("CSV not available");
           }
-          renderDashboard(parseCsv(await response.text()));
+          const predictions = parseCsv(await response.text());
+          
+          // Load customer dataset to show pending responses
+          let allCustomers = [];
+          try {
+            const customerResponse = await fetch("survey_mail_dataset.csv");
+            if (customerResponse.ok) {
+              allCustomers = parseCsv(await customerResponse.text());
+              renderPendingRows(allCustomers, predictions);
+            }
+          } catch (customerError) {
+            console.log("Could not load customer dataset");
+          }
+          
+          renderDashboard(predictions, allCustomers);
           return;
         } catch (csvError) {
           document.getElementById("allEmpty").textContent =
             "Unable to load churn predictions. Run python send_survey_mails.py and open http://127.0.0.1:800/company_dashboard";
-          document.getElementById("lastUpdated").textContent = "Data unavailable";
+          document.getElementById("lastUpdated").textContent = liveStamp("Live: Data unavailable");
         }
       }
     }
 
     loadDashboardData();
+    setInterval(loadDashboardData, 30000);
   </script>
 </body>
 </html>

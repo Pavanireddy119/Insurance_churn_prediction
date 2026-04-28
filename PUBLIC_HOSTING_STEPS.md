@@ -38,7 +38,9 @@ python start_survey_server.py --no-browser
 4. Add environment variables in Render:
 
 ```env
-YOUR_GEMINI_API_KEY=your_key
+OPENROUTER_ENABLED=true
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=meta-llama/llama-3.1-8b-instruct:free
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your_email@gmail.com

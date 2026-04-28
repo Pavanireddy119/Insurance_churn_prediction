@@ -1,2 +1,25 @@
 customer_id,rating,intent,feedback_text,processed
-CUST001,2,unsure,Premium is expensive and I am worried about claim delay,true
+CUST001,3,unsure,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,not renew,service issue,true
+CUST001,1,unsure,premium is high,true
+CUST002,4,unsure,o;ewikw[w,true
+CUST005,3,unsure,High Prices,true

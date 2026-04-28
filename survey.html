@@ -176,21 +176,32 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const customerId = params.get("customer_id") || "";
+    const pathMatch = window.location.pathname.match(/^\/survey\/([^/]+)$/);
+    const customerIdFromPath = pathMatch ? decodeURIComponent(pathMatch[1]) : "";
+    const customerId = customerIdFromPath || params.get("customer_id") || "";
     document.getElementById("customerId").textContent = customerId || "Not provided";
     document.getElementById("customer_id").value = customerId;
 
     document.getElementById("surveyForm").addEventListener("submit", async function (event) {
       event.preventDefault();
+      const submitButton = event.target.querySelector('button[type="submit"]');
       const response = {
         customer_id: document.getElementById("customer_id").value,
         rating: document.getElementById("rating").value,
         intent: document.getElementById("intent").value,
         feedback_text: document.getElementById("feedback").value
       };
+      if (!response.customer_id) {
+        document.getElementById("errorMessage").textContent =
+          "Missing customer ID in survey link. Open the full link from email and try again.";
+        document.getElementById("errorMessage").style.display = "block";
+        return;
+      }
       document.getElementById("successMessage").style.display = "none";
       document.getElementById("errorMessage").style.display = "none";
       document.getElementById("resultBox").style.display = "none";
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
 
       try {
         const submitResponse = await fetch("/submit_survey", {
@@ -198,22 +209,32 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(response)
         });
-        const result = await submitResponse.json();
+        const raw = await submitResponse.text();
+        let result = {};
+        try {
+          result = raw ? JSON.parse(raw) : {};
+        } catch (parseError) {
+          throw new Error("Server returned an invalid response. Please try again.");
+        }
+
+        if (!submitResponse.ok) {
+          throw new Error(result.message || "Survey submission failed.");
+        }
         if (!result.ok) {
           throw new Error(result.message || "Survey submission failed.");
         }
 
-        document.getElementById("riskLevel").textContent = result.evaluation.risk_level;
-        document.getElementById("recommendation").textContent = result.evaluation.recommendation;
-        document.getElementById("emailStatus").textContent = result.email_sent
-          ? "Sent"
-          : "Not sent: " + result.email_error;
+        // Don't show internal recommendations and dashboard to customers
+        // Only show the thank you message
         document.getElementById("successMessage").style.display = "block";
-        document.getElementById("resultBox").style.display = "block";
+        // Hide the result box (contains Risk Level, Recommendation, Dashboard link)
         event.target.reset();
       } catch (error) {
         document.getElementById("errorMessage").textContent = error.message;
         document.getElementById("errorMessage").style.display = "block";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Survey";
       }
     });
   </script>

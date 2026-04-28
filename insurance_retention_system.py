@@ -59,6 +59,8 @@ class InsuranceRetentionAgentSystem:
                 customer,
                 analysis.risk_level,
                 analysis.recommendation,
+                response.rating,
+                analysis.issues,
             ),
             "internal_alert": self.communication_agent.internal_alert(
                 customer,
@@ -75,7 +77,7 @@ class InsuranceRetentionAgentSystem:
         sentiment = self.sentiment_agent.analyze(response)
         issues = self.issue_agent.analyze(response)
         risk_level = self.churn_agent.predict(intent, sentiment, response.rating)
-        recommendation = self.recommendation_agent.recommend(risk_level, issues)
+        recommendation = self.recommendation_agent.recommend(risk_level, issues, response.rating)
         return AnalysisResult(
             intent=intent,
             sentiment=sentiment,
@@ -128,12 +130,16 @@ def build_customer_message(
     customer: CustomerDetails,
     risk_level: str,
     recommendation: str,
+    rating: int = 3,
+    issues: Iterable[str] = (),
 ) -> str:
     """Compatibility wrapper that delegates to CommunicationAgent."""
     return DEFAULT_AGENT_SYSTEM.communication_agent.customer_message(
         customer,
         risk_level,
         recommendation,
+        rating,
+        issues,
     )
 
 

@@ -1,7 +1,6 @@
 LOW_RISK = "LOW RISK"
 MEDIUM_RISK = "MEDIUM RISK"
 HIGH_RISK = "HIGH RISK"
-
 ISSUE_KEYWORDS = {
     "price": ("price", "premium", "cost", "expensive", "discount", "afford"),
     "service": ("service", "support", "agent", "response", "help", "staff"),

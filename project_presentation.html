@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Insurance Churn Prediction Project Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    header {
+      padding: 28px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+      color: white;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+      margin-bottom: 32px;
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 2.8rem;
+      letter-spacing: -0.03em;
+    }
+    header p {
+      margin: 0;
+      max-width: 760px;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+    section {
+      margin-bottom: 30px;
+      background: white;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+    }
+    h2 {
+      margin-top: 0;
+      color: #111827;
+      font-size: 1.7rem;
+    }
+    h3 {
+      margin-bottom: 12px;
+      color: #1f2937;
+      font-size: 1.2rem;
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    ul {
+      margin: 0 0 18px 20px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    .badge-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .badge {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 110px;
+    }
+    .badge strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #1d4ed8;
+      font-size: 1rem;
+    }
+    .note {
+      padding: 18px 20px;
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #475569;
+      margin-top: 14px;
+    }
+    .section-columns {
+      display: grid;
+      gap: 22px;
+    }
+    @media (min-width: 900px) {
+      .section-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Insurance Churn Prediction and Retention Dashboard</h1>
+      <p>Presenting the solution design, problem statement, and the way we applied LLM-based intelligence to improve retention decisions and customer outreach.</p>
+    </header>
+
+    <section>
+      <h2>Problem Statement</h2>
+      <p>Our vehicle insurance business needs an automated way to identify customers at risk of not renewing, understand why they are unhappy, and recommend the right retention action quickly.</p>
+      <ul>
+        <li>Customers may not respond directly to retention offers.</li>
+        <li>Decision-makers need a fast, data-driven way to prioritize high-risk accounts.</li>
+        <li>Manual review of feedback and churn risk is slow and inconsistent.</li>
+      </ul>
+      <div class="note">
+        <strong>Goal:</strong> Turn survey responses into a clear churn-risk signal, a targeted recommendation, and actionable customer and internal messages.
+      </div>
+    </section>
+
+    <section>
+      <h2>How the Solution Works</h2>
+      <p>This project uses a survey-driven workflow combined with a lightweight local web application, CSV data, and LLM-powered agents that analyze customer feedback and decide what to do next.</p>
+      <div class="section-columns">
+        <div>
+          <h3>1. Survey Outreach</h3>
+          <p>Customers receive a renewal survey link by email. The survey collects:</p>
+          <ul>
+            <li>Renewal intent</li>
+            <li>Customer rating</li>
+            <li>Open-ended feedback</li>
+          </ul>
+        </div>
+        <div>
+          <h3>2. LLM-based Analysis</h3>
+          <p>Once a survey arrives, the system applies multiple agent stages:</p>
+          <ul>
+            <li>Intent classification</li>
+            <li>Sentiment extraction</li>
+            <li>Issue identification</li>
+            <li>Churn risk prediction</li>
+            <li>Retention recommendation generation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>LLM Role in the System</h2>
+      <p>The core value of LLMs in this project is the ability to interpret unstructured survey feedback and apply business rules consistently.</p>
+      <ul>
+        <li><strong>Survey outreach copy:</strong> Generates professional, policy-aware survey invitations.</li>
+        <li><strong>Intent analysis:</strong> Distinguishes "renew", "unsure", and "not renew" signals.</li>
+        <li><strong>Sentiment analysis:</strong> Infers positive, neutral, or negative tone from feedback.</li>
+        <li><strong>Issue extraction:</strong> Detects price, claims, service, and coverage concerns.</li>
+        <li><strong>Risk classification:</strong> Assigns HIGH, MEDIUM, or LOW churn risk using the customer sentiment, intent, and rating.</li>
+        <li><strong>Recommendation generation:</strong> Chooses a tailored retention action based on risk and issues.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Management Summary</h2>
+      <p>This solution gives management a single source of truth for churn risk and the next best action for each customer. It reduces manual triage, improves response consistency, and preserves attention for the customers who need it most.</p>
+      <ul>
+        <li>High-risk customers are identified automatically and surfaced in a dashboard.</li>
+        <li>Retention actions are aligned to feedback themes (price, claims, service, coverage).</li>
+        <li>Low-risk customers are handled with a simple renewal reminder, avoiding unnecessary discounts.</li>
+        <li>Pending survey responses are tracked to ensure follow-up coverage.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tech Stack</h2>
+      <div class="badge-list">
+        <div class="badge">
+          <strong>Core Language</strong>
+          <p>Python 3 — primary implementation language for survey handling, agent orchestration, data loading, and result export.</p>
+        </div>
+        <div class="badge">
+          <strong>LLM Framework</strong>
+          <p>OpenRouter-compatible LLM access via a custom REST client in <code>llm_client.py</code>. The client uses the OpenRouter API style and JSON prompt parsing.</p>
+        </div>
+        <div class="badge">
+          <strong>LLM Agents</strong>
+          <p>Custom agent classes in <code>agents/</code> implement the LLM workflows: SurveyAgent, IntentAnalysisAgent, SentimentAnalysisAgent, IssueIdentificationAgent, ChurnPredictionAgent, RecommendationAgent, CommunicationAgent.</p>
+        </div>
+        <div class="badge">
+          <strong>Python Libraries</strong>
+          <p>Standard library components: <code>json</code>, <code>os</code>, <code>urllib.request</code>, <code>urllib.error</code>, <code>pathlib.Path</code>, <code>http.server</code>, and <code>email.message.EmailMessage</code>.</p>
+        </div>
+        <div class="badge">
+          <strong>Front-end</strong>
+          <p>Static HTML, CSS, and vanilla JavaScript in <code>company_dashboard.html</code> for the management dashboard and client-side rendering.</p>
+        </div>
+        <div class="badge">
+          <strong>Data Storage</strong>
+          <p>Local CSV files: <code>survey_mail_dataset.csv</code>, <code>survey_responses.csv</code>, and <code>churn_predictions.csv</code> are used for input, output, and dashboard data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Project Files and Responsibilities</h2>
+      <ul>
+        <li><strong>start_survey_server.py:</strong> Runs the web server, receives survey results, and serves the dashboard.</li>
+        <li><strong>send_survey_mails.py:</strong> Sends renewal survey invitations and manages survey mailing state.</li>
+        <li><strong>company_dashboard.html:</strong> Displays churn risk summaries, survey predictions, and pending response tracking.</li>
+        <li><strong>agents/</strong> contains the LLM agents for survey outreach, intent, sentiment, issue detection, churn risk, recommendations, and communication.</li>
+        <li><strong>llm_client.py:</strong> Handles OpenRouter API calls and JSON parsing from model responses.</li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      <p>Open for demo: run the local survey server, send survey mails, then review the churn predictions dashboard.</p>
+    </div>
+  </div>
+</body>
+</html>
